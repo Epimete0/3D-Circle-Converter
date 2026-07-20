@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Convierte imágenes y videos al formato BIN compatible con 3D Circle, directamente en tu navegador.">
+  <title>3D Circle — Conversor BIN</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Inicio 3D Circle"><span class="brand-disc"></span><span>3D CIRCLE</span></a>
+    <span class="privacy"><span></span> Tus archivos no salen de este computador</span>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div>
+        <p class="eyebrow">CONVERSOR PARA PROYECTOR HOLOGRÁFICO</p>
+        <h1>De tu pantalla<br><em>al círculo.</em></h1>
+      </div>
+      <p class="intro-copy">Prepara imágenes y videos para tu dispositivo 3D Circle. Ajusta el encuadre, convierte y guarda el archivo <strong>.BIN</strong> directamente en la tarjeta SD.</p>
+    </section>
+
+    <section class="workspace" aria-labelledby="step-title">
+      <aside class="steps" aria-label="Progreso">
+        <div class="step is-active" data-step="1"><b>1</b><span><strong>Archivo</strong><small>Elige el contenido</small></span></div>
+        <div class="step" data-step="2"><b>2</b><span><strong>Encuadre</strong><small>Ajusta el círculo</small></span></div>
+        <div class="step" data-step="3"><b>3</b><span><strong>Conversión</strong><small>Genera el BIN</small></span></div>
+        <div class="step" data-step="4"><b>4</b><span><strong>Descarga</strong><small>Guarda en la SD</small></span></div>
+      </aside>
+
+      <div class="panel">
+        <div id="select-view">
+          <p class="section-number">PASO 1 DE 4</p>
+          <h2 id="step-title">Elige una imagen o video</h2>
+          <p class="muted">Videos de hasta 5 minutos. Para mejores resultados usa Chrome o Edge en computador.</p>
+          <label class="dropzone" id="dropzone">
+            <input id="file-input" type="file" accept="image/*,video/*">
+            <span class="upload-icon" aria-hidden="true">↑</span>
+            <strong>Arrastra tu archivo aquí</strong>
+            <span>o haz clic para buscar</span>
+            <small>JPG, PNG, WEBP, MP4 y otros formatos compatibles</small>
+          </label>
+        </div>
+
+        <div id="edit-view" hidden>
+          <div class="panel-heading">
+            <div><p class="section-number">PASO 2 DE 4</p><h2>Ajusta el encuadre</h2></div>
+            <button class="text-button" id="change-file">Cambiar archivo</button>
+          </div>
+          <div class="editor-grid">
+            <div class="viewer" id="viewer">
+              <video id="source-video" playsinline muted controls hidden></video>
+              <img id="source-image" alt="Vista del archivo seleccionado" hidden>
+              <div class="shade" aria-hidden="true"></div>
+              <div class="crop-circle" id="crop-circle" tabindex="0" aria-label="Mover encuadre circular"></div>
+            </div>
+            <div class="preview-column">
+              <div class="final-disc"><canvas id="preview-canvas" width="360" height="360"></canvas><span class="hub"></span></div>
+              <p>Así se verá el área visible</p>
+            </div>
+          </div>
+          <div class="controls">
+            <label>Tamaño del círculo <output id="size-value">100%</output><input id="crop-size" type="range" min="35" max="100" value="100"></label>
+            <label>Nombre del archivo <div class="name-field"><input id="output-name" maxlength="8" value="CIRCULO"><span>.BIN</span></div></label>
+          </div>
+          <div class="file-facts" id="file-facts"></div>
+          <button class="primary" id="convert-button">Convertir a formato 3D Circle <span>→</span></button>
+        </div>
+
+        <div id="progress-view" hidden>
+          <p class="section-number">PASO 3 DE 4</p>
+          <h2>Creando tu archivo</h2>
+          <div class="progress-disc"><div id="progress-ring"><strong id="progress-percent">0%</strong><small id="progress-frames">Preparando</small></div></div>
+          <div class="progress-track"><span id="progress-bar"></span></div>
+          <div class="progress-copy"><strong id="progress-status">Analizando el archivo…</strong><span id="progress-time">Calculando tiempo restante</span></div>
+          <p class="keep-open">Mantén esta pestaña abierta. La conversión ocurre solamente en este computador.</p>
+          <button class="secondary" id="cancel-button">Cancelar conversión</button>
+        </div>
+
+        <div id="done-view" hidden>
+          <p class="section-number">PASO 4 DE 4</p>
+          <div class="success-mark">✓</div>
+          <h2>Archivo listo para el proyector</h2>
+          <p class="muted">La estructura fue comprobada y está lista para copiarse a la tarjeta.</p>
+          <dl class="result-data" id="result-data"></dl>
+          <button class="primary" id="save-button">Elegir carpeta o tarjeta SD <span>↓</span></button>
+          <a class="secondary download" id="download-button">Descargar normalmente</a>
+          <button class="text-button restart" id="restart-button">Convertir otro archivo</button>
+          <p class="sd-status" id="sd-status" aria-live="polite"></p>
+        </div>
+
+        <div class="error-box" id="error-box" hidden role="alert"></div>
+      </div>
+    </section>
+  </main>
+  <footer><span>Formato probado con 3D Circle</span><span>24 FPS · JPEG 4:2:0 · Procesamiento local</span></footer>
+  <script type="module" src="./src/app.mjs"></script>
+</body>
+</html>
+
